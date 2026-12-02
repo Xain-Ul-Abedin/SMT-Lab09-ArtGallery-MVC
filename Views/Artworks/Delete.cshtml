@@ -1,0 +1,33 @@
+@model ArtGalleryMVC.Models.Artwork
+@{
+    ViewData["Title"] = "Delete Artwork (MVC)";
+}
+
+<h2>Delete Artwork</h2>
+<div class="alert alert-danger mt-3">
+    Confirm permanent deletion of this artwork record?
+</div>
+
+<dl class="row col-md-6">
+    <dt class="col-sm-4">Title</dt>
+    <dd class="col-sm-8">@Model.Title</dd>
+
+    <dt class="col-sm-4">Artist Name</dt>
+    <dd class="col-sm-8">@Model.ArtistName</dd>
+
+    <dt class="col-sm-4">Medium</dt>
+    <dd class="col-sm-8">@Model.Medium</dd>
+
+    <dt class="col-sm-4">Price</dt>
+    <dd class="col-sm-8">$@Model.Price.ToString("F2")</dd>
+
+    <dt class="col-sm-4">Status</dt>
+    <dd class="col-sm-8">@Model.Status</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
